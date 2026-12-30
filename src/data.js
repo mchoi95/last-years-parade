@@ -183,7 +183,7 @@ export const FOES = {
   catcher: { name: 'The Missed Chance', art: 'catcher', ch: 1, nerve: 182, seq: [{ a: 12 }], tr: { net: 1 }, say: 'Nearly. Nearly. Nearly.' },
   boast: { name: 'The Boast', art: 'boast', ch: 1, nerve: 112, seq: [{ a: 12 }, { a: 15 }], tr: { bluff: 3 }, g0: 140, say: 'I could have been a great dancer.' },
   monday: { name: 'The Monday', art: 'monday', ch: 1, elite: 1, nerve: 360, seq: [{ a: 0, wait: 3 }, { a: 0, wait: 2 }, { a: 0, wait: 1 }, { a: 42 }], tr: {}, say: 'Up. Up. Up.' },
-  winter: { name: 'The Long Winter', art: 'winter', ch: 1, boss: 1, nerve: 580, seq: [{ a: 12 }, { a: 16 }, { a: 10, g: 40 }, { a: 24 }], tr: { ice: 1 }, say: 'I am only passing through. Slowly.' },
+  winter: { name: 'The Long Winter', art: 'winter', ch: 1, boss: 1, nerve: 545, seq: [{ a: 12 }, { a: 16 }, { a: 10, g: 40 }, { a: 24 }], tr: { ice: 1 }, say: 'I am only passing through. Slowly.' },
   homework: { name: 'The Unread Book', art: 'homework', ch: 2, nerve: 760, seq: [{ a: 17 }, { a: 21 }], tr: { blot: 1 }, say: 'Page four. Again. Page four.' },
   supper: { name: 'The Lonely Supper', art: 'supper', ch: 2, nerve: 560, seq: [{ a: 15 }, { a: 23 }], tr: { hush: 1 }, say: 'Table for one. Quietly.' },
   neighbour: { name: 'The Neighbour', art: 'neighbour', ch: 2, nerve: 830, seq: [{ a: 16 }, { a: 20 }], tr: { complain: 5 }, say: 'Some of us are trying to sleep.' },

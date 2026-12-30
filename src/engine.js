@@ -47,14 +47,14 @@ export function march(B, line, held) {
     train: v => { R.train.push([u ?? card.u, v]); ev.push({ k: 'train', u, amt: v }); }, charge: v => { R.charge.push([u ?? card.u, v]); ev.push({ k: 'train', u, amt: v }); }, steady: () => { R.steady = true; },
     rawScare: v => hurt(v, i, 'raw'), bite: () => { if (foe.dread > 0) hurt(foe.dread, i, 'dread'); } }; };
 
-  let depth = 0;
-  function act(i, enc) {
-    if (R.acts >= CAP || i < 0 || i >= n || depth > 60) return; depth++;
+  const busy = [];
+  function act(i, enc) { // nobody can be called back in the middle of their own turn: chains end, however long they get
+    if (R.acts >= CAP || i < 0 || i >= n || busy[i]) return; busy[i] = 1;
     R.acts++; const card = line[i]; ev.push({ k: 'act', i, enc, a: R.acts });
     if (enc) { R.encores++; addNoise(ENC_NOISE + encBonus, i, 'encore'); if (has('horn') && R.encores % 3 === 0) addNoise(1, i, 'horn'); if (has('hive')) hurt(3 * R.noise, i, 'hive'); }
     else if (i > 0 && kin(line[i - 1], card)) addNoise(has('sheet') ? .75 : .5, i, 'kin');
     if (card.id !== 'blot') perform(i, enc, 0);
-    depth--;
+    busy[i] = 0;
   }
   function perform(i, enc, d) {
     const card = line[i], D = CARDS[card.id], c = ctx(i, enc); c.encores = R.encores;
