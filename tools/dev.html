@@ -1,0 +1,6 @@
+<!doctype html><meta name=viewport content="width=device-width"><style>@font-face{font-family:Ultra;src:url(../assets/fonts/ultra.woff2)}@font-face{font-family:Sancreek;src:url(../assets/fonts/sancreek.woff2)}@font-face{font-family:FellSC;src:url(../assets/fonts/fell-sc.woff2)}body{margin:0;background:#000}canvas{position:fixed;inset:0;width:100%;height:100%}</style><canvas id=c></canvas>
+<script type=module>
+import {S} from '../src/stage.js'; import {clock,tick,every} from '../src/clock.js'; import * as Q from '../src/run.js';
+await Promise.all(['Ultra','Sancreek','FellSC'].map(f=>document.fonts.load('40px '+f)));
+window.S=S; window.clock=clock; window.tick=tick; window.Q=Q; clock.manual=true; await S.init(document.getElementById('c')); every((dt,t)=>{S.beat=t*2;S.draw(dt,t)}); window.ready=1;
+</script>

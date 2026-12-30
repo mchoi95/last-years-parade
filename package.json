@@ -1,0 +1,1 @@
+{ "name": "last-years-parade", "version": "1.0.0", "private": true, "type": "module", "description": "A deck-building game for one, before midnight.", "scripts": { "start": "node tools/serve.mjs", "sim": "node tools/sim.mjs 200 0.5", "check": "for f in src/*.js; do node --check $f || exit 1; done && echo ok" } }
