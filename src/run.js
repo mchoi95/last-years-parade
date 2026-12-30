@@ -2,6 +2,7 @@
 import { CARDS, STARTER, FOES, CHAPTERS, TRINKETS, EVENTS, FIRST_POOL, FIRST_TRINKETS, UNLOCKS, UNLOCK_AT, PATHS } from './data.js';
 import { march, learn, placeOf, ghostPlan, needFor, front } from './engine.js';
 const WORDS = 'None One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen Twenty'.split(' '); // the small caps have old-style figures, and a 4 looks like a plus
+export const yearWord = n => WORDS[n] || n;
 export const rnd = r => { r.rs = (r.rs + 0x6D2B79F5) | 0; let t = Math.imul(r.rs ^ (r.rs >>> 15), 1 | r.rs); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 export const ri = (r, n) => Math.floor(rnd(r) * n);
 export const pick = (r, a) => a[ri(r, a.length)];
@@ -39,7 +40,7 @@ export function startMeet(r, node) {
     const L = r.last, gh = L.deck.map((c, i) => ({ ...c, u: 'g' + i, g: [...c.g] })), st = gh.reduce((a, c) => a + c.g.length, 0);
     const per = (c) => T.bossK * (70 + 48 * c.g.length + CARDS[c.id].rar * 26 + Math.min(60, (c.b || 0) * 3)) * (1 + .12 * r.bells) * (gh.length > 14 ? 14 / gh.length : 1);
     gh.forEach(c => { c.nerve = c.max = Math.round(per(c) * (r.shake ? .82 : 1)); c.out = false; });
-    B.foe = { id: 'lastyear', name: L.year ? `The Parade of Year ${WORDS[L.year] || L.year}` : 'The Very First Parade', ghosts: gh, queue: shuffle(r, gh.map((_, i) => i)), line: [], guard: 0, dread: 0, tr: {}, ka, stages: st };
+    B.foe = { id: 'lastyear', name: L.year ? `The Parade of Year ${yearWord(L.year)}` : 'The Very First Parade', ghosts: gh, queue: shuffle(r, gh.map((_, i) => i)), line: [], guard: 0, dread: 0, tr: {}, ka, stages: st };
     B.foe.nerve = gh.reduce((a, g) => a + g.nerve, 0);
   }
   if (r.trinkets.includes('snuff')) B.foe.dread = [6, 16, 40][r.ch];
