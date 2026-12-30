@@ -241,5 +241,5 @@ export const EVENTS = {
     { l: 'Admire his hat', d: 'He gives you 10 coins to stop.', act: 'coins', n: 10 }] },
 };
 export const FEATS = [ // big-combo cries, by number of acts in one march
-  [6, 'RACKET!'], [9, 'HULLABALOO!'], [13, 'PANDEMONIUM!'], [18, 'BEDLAM!'], [25, 'UNHOLY DIN!'], [35, 'WAKES THE DEAD!'], [50, 'THE WINDOWS ARE GONE!'], [75, 'THE MOON HAS COMPLAINED!'], [100, 'THE WHOLE TOWN IS UP!']];
+  [6, 'RACKET!'], [9, 'HULLABALOO!'], [12, 'PANDEMONIUM!'], [15, 'BEDLAM!'], [19, 'UNHOLY DIN!'], [23, 'WAKES THE DEAD!'], [27, 'THE WINDOWS ARE GONE!'], [31, 'THE MOON HAS COMPLAINED!'], [36, 'THE WHOLE TOWN IS UP!']];
 export const LAST_WORDS = ['There’s always next year.', 'Same time next year?', 'Next year, then.', 'Mind the ice on the way home.', 'You nearly had it.', 'The clock can wait. It has before.'];
