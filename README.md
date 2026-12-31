@@ -2,6 +2,8 @@
 
 A deck-building game for one, playable in a phone browser: **https://mchoi95.github.io/last-years-parade/**
 
+[Watch the trailer](https://mchoi95.github.io/last-years-parade/trailer.mp4) (79 seconds, with sound; it has fast flashing around 0:37–0:41).
+
 ![A line of antlered, winged and flowering animals marching past a poster at night](assets/icons/share.jpg)
 
 It is New Year’s Eve. You lead a midnight parade of strange animals towards the clock tower, past everything the old year left lying about: the Unpaid Bill, the Sulk, the Thing You Said. The last thing in the way is the parade you led last year.
